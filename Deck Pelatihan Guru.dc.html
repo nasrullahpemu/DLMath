@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>body{margin:0;}</style>
+</helmet>
+
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="Judul" data-speaker-notes="Sambut peserta, perkenalkan diri sebagai narasumber Materi 3, jelaskan bahwa pelatihan ini berlangsung sehari penuh mencakup teori dan praktik langsung." style="background:#22304A; color:#FAF6F0; display:flex; align-items:center; padding:100px; gap:72px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="position:absolute; top:56px; left:100px; display:flex; gap:28px; align-items:center;">
+    <div style="width:120px; height:120px;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="120px,120px"></x-import></div>
+    <div style="width:120px; height:120px;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek Kampus Berdampak" src="uploads/download.jpg" hint-size="120px,120px"></x-import></div>
+  </div>
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;">
+    <div style="font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:#D9A566; font-weight:600; margin-bottom:28px;">Workshop &amp; Pelatihan Nasional 2026 &middot; Labkommat FMIPA UNM</div>
+    <h1 style="font-family:'Newsreader',serif; font-size:80px; font-weight:600; margin:0 0 24px; line-height:1.05;">Inkubator Deep Learning</h1>
+    <div style="font-size:32px; color:#C9C2B2; max-width:900px; line-height:1.4; margin-bottom:20px;">Membangun fasilitasi Socratic untuk pembelajaran matematika yang mendalam</div>
+    <div style="font-size:26px; color:#D9A566;">Materi 3: Deep Learning Mathematics &middot; Minggu, 19 Juli 2026 &middot; 08.00&ndash;09.45 WITA</div>
+  </div>
+  <div style="flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:16px;">
+    <div style="width:280px; height:280px;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="foto-narasumber" shape="circle" fit="cover" placeholder="Foto Dr. Nasrullah, M.Pd." src="uploads/Foto%20Nasrullah%20dari%20JPEG.jpg" hint-size="280px,280px"></x-import></div>
+    <div style="font-family:'Newsreader',serif; font-size:26px; font-weight:600; color:#FAF6F0; text-align:center;">Dr. Nasrullah, M.Pd.</div>
+    <div style="font-size:26px; color:#C9C2B2; text-align:center;">Narasumber &mdash; Deep Learning Mathematics</div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-1" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-1" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Agenda" data-speaker-notes="Jelaskan struktur hari ini secara singkat, sebutkan akan ada sesi praktik langsung menggunakan aplikasi." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:64px; font-weight:600; margin:0 0 52px;">Agenda Hari Ini</h2>
+  <div style="display:flex; flex-direction:column; gap:24px; max-width:1300px;">
+    <div style="display:flex; gap:28px; align-items:baseline; border-bottom:1px solid #E4DACB; padding-bottom:20px;"><span style="font-family:'Newsreader',serif; font-size:34px; color:#B4622A; font-weight:600; width:56px;">01</span><span style="font-size:30px;">Mengapa Deep Learning &mdash; landasan konseptual</span></div>
+    <div style="display:flex; gap:28px; align-items:baseline; border-bottom:1px solid #E4DACB; padding-bottom:20px;"><span style="font-family:'Newsreader',serif; font-size:34px; color:#B4622A; font-weight:600; width:56px;">02</span><span style="font-size:30px;">Model Inkubator &mdash; dari siklus dasar ke mekanisme inkubasi</span></div>
+    <div style="display:flex; gap:28px; align-items:baseline; border-bottom:1px solid #E4DACB; padding-bottom:20px;"><span style="font-family:'Newsreader',serif; font-size:34px; color:#B4622A; font-weight:600; width:56px;">03</span><span style="font-size:30px;">Mengenal aplikasi &mdash; login, sesi tanya-jawab, laporan</span></div>
+    <div style="display:flex; gap:28px; align-items:baseline; border-bottom:1px solid #E4DACB; padding-bottom:20px;"><span style="font-family:'Newsreader',serif; font-size:34px; color:#B4622A; font-weight:600; width:56px;">04</span><span style="font-size:30px;">Aktivitas praktik &mdash; mencoba aplikasi langsung</span></div>
+    <div style="display:flex; gap:28px; align-items:baseline;"><span style="font-family:'Newsreader',serif; font-size:34px; color:#B4622A; font-weight:600; width:56px;">05</span><span style="font-size:30px;">Refleksi &amp; rencana tindak lanjut</span></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-2" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-2" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Bagian 1" data-speaker-notes="Transisi ke pembahasan masalah pembelajaran mekanistik yang melatarbelakangi model ini." style="background:#22304A; color:#FAF6F0; display:flex; flex-direction:column; justify-content:center; padding:100px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:#D9A566; font-weight:600; margin-bottom:24px;">Bagian 1</div>
+  <h2 style="font-family:'Newsreader',serif; font-size:72px; font-weight:600; margin:0;">Mengapa Deep Learning?</h2>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-3" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-3" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Tantangan" data-speaker-notes="Ajak guru mengenali pola mengajar yang biasa terjadi sebelum memperkenalkan alternatifnya." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 52px;">Tantangan dalam Pembelajaran Matematika</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:14px; padding:40px;">
+      <div style="font-size:26px; font-weight:600; color:#8A5A2E; margin-bottom:24px;">Yang sering terjadi</div>
+      <div style="font-size:28px; line-height:1.6; color:#5C5648;">Hafalan rumus tanpa pemahaman<br><br>Jawaban instan tanpa proses berpikir<br><br>Transfer pengetahuan ke konteks baru lemah</div>
+    </div>
+    <div style="background:#22304A; border-radius:14px; padding:40px;">
+      <div style="font-size:26px; font-weight:600; color:#D9A566; margin-bottom:24px;">Yang dibutuhkan</div>
+      <div style="font-size:28px; line-height:1.6; color:#FAF6F0;">Pemahaman konseptual yang dikonstruksi sendiri<br><br>Penalaran dan justifikasi<br><br>Kemampuan mentransfer ke masalah baru</div>
+    </div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-4" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-4" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Definisi" data-speaker-notes="Tegaskan pergeseran peran AI: dari pemberi jawaban menjadi fasilitator proses berpikir." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; justify-content:center; padding:100px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:#B4622A; font-weight:600; margin-bottom:24px;">Definisi</div>
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 36px; max-width:1300px;">Apa itu Inkubator Deep Learning?</h2>
+  <div style="font-size:34px; line-height:1.6; color:#3A362E; max-width:1300px; margin-bottom:24px;">Sistem pembelajaran cerdas yang memfasilitasi peserta didik membangun pemahaman konseptual secara mendalam &mdash; bukan pemberi jawaban instan, melainkan pembimbing proses berpikir, eksplorasi, refleksi, dan transfer pengetahuan.</div>
+  <div style="font-size:24px; line-height:1.5; color:#5C5648; max-width:1300px; font-style:italic;">Bertumpu pada konstruktivisme (Piaget, 1952) dan scaffolding dalam zona perkembangan proksimal (Vygotsky, 1978): peserta didik membangun makna sendiri dengan bimbingan bertahap, bukan diberi jawaban jadi.</div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-5" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-5" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Tujuan Fasilitasi" data-speaker-notes="Tujuh tujuan ini menjadi tolok ukur keberhasilan setiap sesi fasilitasi." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 52px;">Tujuan Fasilitasi</h2>
+  <div style="display:flex; flex-wrap:wrap; gap:20px;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:22px 28px; font-size:28px;">Membangun pemahaman konseptual</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:22px 28px; font-size:28px;">Mengonstruksi makna</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:22px 28px; font-size:28px;">Menghubungkan konsep</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:22px 28px; font-size:28px;">Bernalar secara logis</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:22px 28px; font-size:28px;">Memecahkan masalah autentik</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:22px 28px; font-size:28px;">Mentransfer pengetahuan</div>
+    <div style="background:#22304A; color:#FAF6F0; border-radius:10px; padding:22px 28px; font-size:28px;">Merefleksikan proses berpikir</div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-6" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-6" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Bagian 2" data-speaker-notes="Masuk ke inti teoretis: bagaimana siklus dasar dikembangkan menjadi mekanisme inkubasi." style="background:#22304A; color:#FAF6F0; display:flex; flex-direction:column; justify-content:center; padding:100px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:#D9A566; font-weight:600; margin-bottom:24px;">Bagian 2</div>
+  <h2 style="font-family:'Newsreader',serif; font-size:72px; font-weight:600; margin:0;">Model Konseptual</h2>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-7" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-7" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Model Dasar" data-speaker-notes="Ini adalah siklus interaksi operasional dari prompt inti, sembilan langkah dalam satu sesi." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 16px;">Model Dasar: Siklus Interaksi</h2>
+  <div style="font-size:28px; color:#5C5648; margin-bottom:48px; max-width:1300px;">Sembilan langkah operasional yang dijalankan berulang dalam setiap sesi.</div>
+  <div style="display:flex; flex-wrap:wrap; gap:16px;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Diagnosis</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Konstruksi Makna</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Koneksi Pengetahuan</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Penalaran</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Pemecahan Masalah</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Transfer</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Refleksi</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Umpan Balik</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Penyesuaian Tantangan</div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-8" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-8" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Model Inkubator" data-speaker-notes="Empat fase baru — Inkubasi, Integrasi, Elaborasi, Regenerasi — memberi identitas teoretis tersendiri pada model ini." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 16px;">Model Inkubator: Siklus Inkubasi</h2>
+  <div style="font-size:28px; color:#5C5648; margin-bottom:48px; max-width:1300px;">Fase baru memberi ruang untuk mengolah, menguji dugaan, dan menyesuaikan tantangan berikutnya.</div>
+  <div style="display:flex; flex-wrap:wrap; gap:16px;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Diagnosis</div>
+    <div style="background:#22304A; color:#fff; border-radius:10px; padding:16px 24px; font-size:26px; display:flex; align-items:center; gap:10px;">Inkubasi<span style="background:#D9A566; color:#22304A; font-size:24px; font-weight:700; padding:4px 12px; border-radius:6px;">BARU</span></div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Konstruksi</div>
+    <div style="background:#22304A; color:#fff; border-radius:10px; padding:16px 24px; font-size:26px; display:flex; align-items:center; gap:10px;">Integrasi<span style="background:#D9A566; color:#22304A; font-size:24px; font-weight:700; padding:4px 12px; border-radius:6px;">BARU</span></div>
+    <div style="background:#22304A; color:#fff; border-radius:10px; padding:16px 24px; font-size:26px; display:flex; align-items:center; gap:10px;">Elaborasi<span style="background:#D9A566; color:#22304A; font-size:24px; font-weight:700; padding:4px 12px; border-radius:6px;">BARU</span></div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Transfer</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 24px; font-size:26px;">Refleksi</div>
+    <div style="background:#22304A; color:#fff; border-radius:10px; padding:16px 24px; font-size:26px; display:flex; align-items:center; gap:10px;">Regenerasi<span style="background:#D9A566; color:#22304A; font-size:24px; font-weight:700; padding:4px 12px; border-radius:6px;">BARU</span></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-9" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-9" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Fase 1-4" data-speaker-notes="Jelaskan peran masing-masing fase dengan contoh singkat dari topik pecahan." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 48px;">Delapan Fase Dijelaskan (1/2)</h2>
+  <div style="display:flex; flex-direction:column; gap:0;">
+    <div style="display:grid; grid-template-columns:320px 1fr; gap:32px; padding:22px 0; border-bottom:1px solid #E4DACB;"><div style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#B4622A;">Diagnosis</div><div style="font-size:28px; color:#3A362E;">Mengenali pemahaman awal dan miskonsepsi peserta didik</div></div>
+    <div style="display:grid; grid-template-columns:320px 1fr; gap:32px; padding:22px 0; border-bottom:1px solid #E4DACB;"><div style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#B4622A;">Inkubasi</div><div style="font-size:28px; color:#3A362E;">Memberi ruang mengolah informasi dan menguji dugaan sebelum dibimbing lebih jauh</div></div>
+    <div style="display:grid; grid-template-columns:320px 1fr; gap:32px; padding:22px 0; border-bottom:1px solid #E4DACB;"><div style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#B4622A;">Konstruksi</div><div style="font-size:28px; color:#3A362E;">Membangun makna dan menjelaskan konsep dengan kata sendiri</div></div>
+    <div style="display:grid; grid-template-columns:320px 1fr; gap:32px; padding:22px 0;"><div style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#B4622A;">Integrasi</div><div style="font-size:28px; color:#3A362E;">Menghubungkan konsep baru dengan pengetahuan dan konteks lain</div></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-10" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-10" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Fase 5-8" data-speaker-notes="Lanjutkan penjelasan empat fase terakhir." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 48px;">Delapan Fase Dijelaskan (2/2)</h2>
+  <div style="display:flex; flex-direction:column; gap:0;">
+    <div style="display:grid; grid-template-columns:320px 1fr; gap:32px; padding:22px 0; border-bottom:1px solid #E4DACB;"><div style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#B4622A;">Elaborasi</div><div style="font-size:28px; color:#3A362E;">Bernalar, membandingkan strategi, dan menyusun argumen</div></div>
+    <div style="display:grid; grid-template-columns:320px 1fr; gap:32px; padding:22px 0; border-bottom:1px solid #E4DACB;"><div style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#B4622A;">Transfer</div><div style="font-size:28px; color:#3A362E;">Menerapkan konsep pada konteks dan masalah baru</div></div>
+    <div style="display:grid; grid-template-columns:320px 1fr; gap:32px; padding:22px 0; border-bottom:1px solid #E4DACB;"><div style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#B4622A;">Refleksi</div><div style="font-size:28px; color:#3A362E;">Merefleksikan proses berpikir yang telah dilalui</div></div>
+    <div style="display:grid; grid-template-columns:320px 1fr; gap:32px; padding:22px 0;"><div style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#B4622A;">Regenerasi</div><div style="font-size:28px; color:#3A362E;">Menyesuaikan tantangan berikutnya berdasarkan umpan balik</div></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-11" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-11" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Kajian Teori" data-speaker-notes="Jelaskan bahwa model ini bukan sekadar praktik ad-hoc, melainkan bertumpu pada tiga rumpun kajian teori yang saling menguatkan." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 90px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:52px; font-weight:600; margin:0 0 16px;">Kajian Teori</h2>
+  <div style="font-size:26px; color:#5C5648; margin-bottom:40px; max-width:1400px;">Inkubator Deep Learning bertumpu pada tiga rumpun kajian yang saling menguatkan: bagaimana pemahaman dibangun, bagaimana kualitas pengalaman belajar dijaga, dan bagaimana model ini diuji secara ilmiah.</div>
+  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; flex:1;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:14px; padding:32px;">
+      <div style="font-size:22px; font-weight:600; color:#B4622A; text-transform:uppercase; letter-spacing:.04em; margin-bottom:16px;">Kognitif &amp; Konstruksi Makna</div>
+      <div style="font-size:24px; line-height:1.55; color:#3A362E;">Konstruktivisme, scaffolding, Socratic questioning, dan metakognisi menjelaskan <em>bagaimana</em> pemahaman dibangun bertahap oleh peserta didik sendiri, bukan didiktekan.</div>
+    </div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:14px; padding:32px;">
+      <div style="font-size:22px; font-weight:600; color:#B4622A; text-transform:uppercase; letter-spacing:.04em; margin-bottom:16px;">Kualitas Pengalaman Belajar</div>
+      <div style="font-size:24px; line-height:1.55; color:#3A362E;">Joyful, mindful, dan meaningful learning menjaga <em>kondisi</em> belajar tetap positif, penuh kesadaran, dan bermakna &mdash; agar proses kognitif di atas benar-benar berlangsung.</div>
+    </div>
+    <div style="background:#22304A; border-radius:14px; padding:32px;">
+      <div style="font-size:22px; font-weight:600; color:#D9A566; text-transform:uppercase; letter-spacing:.04em; margin-bottom:16px;">Transfer &amp; Validasi Model</div>
+      <div style="font-size:24px; line-height:1.55; color:#FAF6F0;">Teori transfer pembelajaran menjadi tujuan akhir, sementara Design-Based Research menjadi <em>metode</em> untuk menguji dan menyempurnakan model ini secara iteratif di kelas nyata.</div>
+    </div>
+  </div>
+</section>
+
+<section data-label="Landasan Teori" data-speaker-notes="Kaitkan setiap gagasan teoretis dengan praktik mengajar sehari-hari guru." style="background:#F2EBDF; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:52px; font-weight:600; margin:0 0 32px;">Landasan Teoritis</h2>
+  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:20px;"><div style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; margin-bottom:8px;">Konstruktivisme</div><div style="font-size:24px; line-height:1.35; color:#5C5648; margin-bottom:8px;">Pemahaman dibangun sendiri oleh peserta didik dari pengetahuan awal.</div><div style="font-size:24px; font-style:italic; color:#B4622A;">Piaget (1952)</div></div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:20px;"><div style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; margin-bottom:8px;">Scaffolding</div><div style="font-size:24px; line-height:1.35; color:#5C5648; margin-bottom:8px;">Bimbingan bertahap yang dilepas seiring meningkatnya kemandirian.</div><div style="font-size:24px; font-style:italic; color:#B4622A;">Vygotsky (1978)</div></div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:20px;"><div style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; margin-bottom:8px;">Socratic Questioning</div><div style="font-size:24px; line-height:1.35; color:#5C5648; margin-bottom:8px;">Pertanyaan pemandu memunculkan penalaran, bukan jawaban yang didiktekan.</div><div style="font-size:24px; font-style:italic; color:#B4622A;">Paul &amp; Elder (2007)</div></div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:20px;"><div style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; margin-bottom:8px;">Transfer Pembelajaran</div><div style="font-size:24px; line-height:1.35; color:#5C5648; margin-bottom:8px;">Pemahaman diuji dengan konteks dan masalah yang belum pernah dijumpai.</div><div style="font-size:24px; font-style:italic; color:#B4622A;">Perkins &amp; Salomon (1992)</div></div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:20px;"><div style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; margin-bottom:8px;">Metakognisi</div><div style="font-size:24px; line-height:1.35; color:#5C5648; margin-bottom:8px;">Refleksi atas proses berpikir sendiri memperkuat kesadaran strategi.</div><div style="font-size:24px; font-style:italic; color:#B4622A;">Flavell (1979)</div></div>
+    <div style="background:#22304A; border-radius:12px; padding:20px;"><div style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; margin-bottom:8px; color:#D9A566;">Design-Based Research</div><div style="font-size:24px; line-height:1.35; color:#FAF6F0; margin-bottom:8px;">Model diuji dan disempurnakan lewat siklus iteratif di kelas nyata.</div><div style="font-size:24px; font-style:italic; color:#D9A566;">DBR Collective (2003)</div></div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:20px;"><div style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; margin-bottom:8px;">Joyful Learning</div><div style="font-size:24px; line-height:1.35; color:#5C5648; margin-bottom:8px;">Suasana belajar yang menyenangkan menurunkan kecemasan dan membuka ruang eksplorasi.</div><div style="font-size:24px; font-style:italic; color:#B4622A;">Csikszentmihalyi (1990)</div></div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:20px;"><div style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; margin-bottom:8px;">Mindful Learning</div><div style="font-size:24px; line-height:1.35; color:#5C5648; margin-bottom:8px;">Kesadaran penuh saat berpikir membantu peserta didik hadir utuh dalam setiap fase inkubasi.</div><div style="font-size:24px; font-style:italic; color:#B4622A;">Langer (1997)</div></div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:20px;"><div style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; margin-bottom:8px;">Meaningful Learning</div><div style="font-size:24px; line-height:1.35; color:#5C5648; margin-bottom:8px;">Konsep yang dikaitkan dengan pengalaman nyata melekat lebih lama daripada hafalan.</div><div style="font-size:24px; font-style:italic; color:#B4622A;">Ausubel (1968)</div></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-12" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-12" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Lakukan Hindari" data-speaker-notes="Ini panduan praktis paling penting bagi guru saat mendampingi sesi." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 52px;">Strategi Respons: Lakukan &amp; Hindari</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:14px; padding:40px;">
+      <div style="font-size:28px; font-weight:600; color:#22304A; margin-bottom:24px;">Lakukan</div>
+      <div style="font-size:28px; line-height:1.7; color:#3A362E;">Gunakan Socratic questioning<br>Berikan scaffolding bertahap<br>Sesuaikan tingkat kesulitan<br>Hargai berbagai strategi penyelesaian</div>
+    </div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:14px; padding:40px;">
+      <div style="font-size:28px; font-weight:600; color:#B4622A; margin-bottom:24px;">Hindari</div>
+      <div style="font-size:28px; line-height:1.7; color:#3A362E;">Memberi jawaban lengkap di awal<br>Mendorong hafalan tanpa pemahaman<br>Hanya fokus pada prosedur mekanistik</div>
+    </div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-13" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-13" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Kriteria" data-speaker-notes="Kriteria ini menjadi acuan guru untuk menilai apakah sesi berhasil." style="background:#F2EBDF; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 52px;">Kriteria Keberhasilan Sesi</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:24px 28px; font-size:28px;">Menjelaskan konsep dengan bahasanya sendiri</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:24px 28px; font-size:28px;">Menghubungkan konsep dengan pengetahuan lain</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:24px 28px; font-size:28px;">Memberikan alasan logis terhadap jawabannya</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:24px 28px; font-size:28px;">Menyelesaikan masalah baru secara mandiri</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:24px 28px; font-size:28px;">Mentransfer konsep ke konteks berbeda</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:24px 28px; font-size:28px;">Merefleksikan proses berpikirnya</div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-14" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-14" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Bagian 3" data-speaker-notes="Perkenalkan aplikasi yang akan mereka coba di sesi praktik." style="background:#22304A; color:#FAF6F0; display:flex; flex-direction:column; justify-content:center; padding:100px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:#D9A566; font-weight:600; margin-bottom:24px;">Bagian 3</div>
+  <h2 style="font-family:'Newsreader',serif; font-size:72px; font-weight:600; margin:0;">Mengenal Aplikasi</h2>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-15" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-15" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Alur Aplikasi" data-speaker-notes="Jelaskan alur end-to-end sebelum guru mencoba sendiri." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 64px;">Alur Penggunaan Aplikasi</h2>
+  <div style="display:flex; align-items:stretch; gap:0; flex:1;">
+    <div style="flex:1; background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:32px; display:flex; flex-direction:column; gap:12px;"><div style="font-family:'Newsreader',serif; font-size:24px; color:#B4622A; font-weight:600;">1. Masuk</div><div style="font-size:24px; color:#5C5648; line-height:1.5;">Isi nama &amp; peran (Siswa/Guru)</div></div>
+    <div style="display:flex; align-items:center; padding:0 20px; font-size:36px; color:#B4622A;">&rarr;</div>
+    <div style="flex:1; background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:32px; display:flex; flex-direction:column; gap:12px;"><div style="font-family:'Newsreader',serif; font-size:24px; color:#B4622A; font-weight:600;">2. Sesi Tanya-Jawab</div><div style="font-size:24px; color:#5C5648; line-height:1.5;">Fasilitator membimbing, fase tampil live</div></div>
+    <div style="display:flex; align-items:center; padding:0 20px; font-size:36px; color:#B4622A;">&rarr;</div>
+    <div style="flex:1; background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:32px; display:flex; flex-direction:column; gap:12px;"><div style="font-family:'Newsreader',serif; font-size:24px; color:#B4622A; font-weight:600;">3. Klik Keluar</div><div style="font-size:24px; color:#5C5648; line-height:1.5;">Sesi diakhiri saat dirasa cukup</div></div>
+    <div style="display:flex; align-items:center; padding:0 20px; font-size:36px; color:#B4622A;">&rarr;</div>
+    <div style="flex:1; background:#22304A; border-radius:12px; padding:32px; display:flex; flex-direction:column; gap:12px;"><div style="font-family:'Newsreader',serif; font-size:24px; color:#D9A566; font-weight:600;">4. Laporan Kemajuan</div><div style="font-size:24px; color:#FAF6F0; line-height:1.5;">Tersusun otomatis, siap PDF/email</div></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-16" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-16" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Layar Masuk" data-speaker-notes="Tunjukkan bahwa setiap peserta didik masuk dengan nama sendiri agar laporan personal." style="background:#F2EBDF; color:#22304A; display:flex; padding:100px; gap:64px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:16px; padding:48px; width:100%; max-width:600px;">
+      <div style="font-size:24px; letter-spacing:.1em; text-transform:uppercase; color:#B4622A; font-weight:600; margin-bottom:16px;">Masuk Sesi</div>
+      <div style="font-family:'Newsreader',serif; font-size:34px; font-weight:600; color:#22304A; margin-bottom:32px;">Inkubator Deep Learning</div>
+      <div style="font-size:24px; color:#5C5648; margin-bottom:10px;">Nama</div>
+      <div style="border:1px solid #E4DACB; border-radius:8px; padding:16px; margin-bottom:24px; color:#B9B2A2; font-size:24px;">Nama Anda</div>
+      <div style="font-size:24px; color:#5C5648; margin-bottom:10px;">Peran</div>
+      <div style="border:1px solid #E4DACB; border-radius:8px; padding:16px; margin-bottom:32px; color:#3A362E; font-size:24px;">Siswa</div>
+      <div style="background:#22304A; border-radius:8px; padding:18px; text-align:center; color:#fff; font-size:24px; font-weight:600;">Masuk</div>
+    </div>
+  </div>
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:28px;">
+    <h2 style="font-family:'Newsreader',serif; font-size:48px; font-weight:600; margin:0;">Tampilan: Layar Masuk</h2>
+    <div style="font-size:28px; line-height:1.6; color:#3A362E;">Setiap peserta didik masuk dengan nama dan peran sendiri, sehingga laporan kemajuan yang dihasilkan nanti bersifat personal.</div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-17" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-17" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Layar Sesi" data-speaker-notes="Tekankan label FASE yang muncul di setiap balasan AI — ini yang membedakan dari chatbot biasa." style="background:#F2EBDF; color:#22304A; display:flex; padding:100px; gap:64px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:28px;">
+    <h2 style="font-family:'Newsreader',serif; font-size:48px; font-weight:600; margin:0;">Tampilan: Sesi Tanya-Jawab</h2>
+    <div style="font-size:28px; line-height:1.6; color:#3A362E;">Setiap balasan diawali label fase yang sedang berlangsung. Tidak ada jawaban instan &mdash; hanya pertanyaan pemandu yang membimbing peserta didik menemukan pemahamannya sendiri.</div>
+  </div>
+  <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:16px; padding:36px; width:100%; max-width:620px; display:flex; flex-direction:column; gap:20px;">
+      <div><div style="font-size:24px; font-weight:600; color:#B4622A; text-transform:uppercase; margin-bottom:8px;">Fase: Diagnosis</div><div style="background:#F2EBDF; border-radius:12px; padding:18px; font-size:24px; line-height:1.5;">Ketika Anda mendengar &ldquo;3/4&rdquo;, apa yang pertama kali Anda bayangkan?</div></div>
+      <div style="align-self:flex-end; background:#22304A; color:#fff; border-radius:12px; padding:18px; font-size:24px; max-width:85%;">3 dari 4 bagian yang sama besar.</div>
+      <div><div style="font-size:24px; font-weight:600; color:#B4622A; text-transform:uppercase; margin-bottom:8px;">Fase: Inkubasi</div><div style="background:#F2EBDF; border-radius:12px; padding:18px; font-size:24px; line-height:1.5;">Menarik. Coba bayangkan itu dalam bentuk gambar sebelum kita lanjutkan.</div></div>
+    </div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-18" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-18" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Layar Laporan" data-speaker-notes="Ini keluaran akhir yang bisa jadi bukti otentik proses belajar untuk portofolio." style="background:#F2EBDF; color:#22304A; display:flex; padding:100px; gap:64px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:4px; padding:40px; width:100%; max-width:560px; box-shadow:0 12px 30px rgba(34,48,74,0.12);">
+      <div style="font-size:24px; letter-spacing:.1em; text-transform:uppercase; color:#B4622A; font-weight:600; margin-bottom:12px;">Laporan Kemajuan Belajar</div>
+      <div style="font-family:'Newsreader',serif; font-size:28px; font-weight:600; color:#22304A; margin-bottom:24px;">Sesi Inkubator Deep Learning</div>
+      <div style="font-size:24px; color:#3A362E; line-height:1.8; border-top:1px solid #E4DACB; padding-top:20px;">Nama: Ayu Lestari<br>Tanggal: 18 Juli 2026<br>Fase dilalui: Diagnosis &rarr; Inkubasi &rarr; Konstruksi &rarr; Refleksi</div>
+    </div>
+  </div>
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:28px;">
+    <h2 style="font-family:'Newsreader',serif; font-size:48px; font-weight:600; margin:0;">Tampilan: Laporan Kemajuan</h2>
+    <div style="font-size:28px; line-height:1.6; color:#3A362E;">Saat peserta didik klik Keluar, laporan tersusun otomatis: fase yang dilalui, transkrip dialog, dan kriteria keberhasilan &mdash; siap dicetak sebagai PDF atau dikirim lewat email.</div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-19" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-19" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Bagian 4" data-speaker-notes="Bagi peserta menjadi berpasangan untuk sesi praktik selanjutnya." style="background:#22304A; color:#FAF6F0; display:flex; flex-direction:column; justify-content:center; padding:100px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:#D9A566; font-weight:600; margin-bottom:24px;">Bagian 4</div>
+  <h2 style="font-family:'Newsreader',serif; font-size:72px; font-weight:600; margin:0;">Aktivitas Praktik</h2>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-20" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-20" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Aktivitas 1" data-speaker-notes="Pastikan semua peserta berhasil masuk sebelum lanjut ke aktivitas berikutnya." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:52px;"><h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0;">Aktivitas 1: Masuk &amp; Mulai Sesi</h2><div style="font-size:26px; color:#B4622A; font-weight:600;">5 menit</div></div>
+  <div style="display:flex; flex-direction:column; gap:28px; max-width:1400px;">
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">1</div><div style="font-size:30px; padding-top:6px;">Buka aplikasi Inkubator Deep Learning di perangkat Anda.</div></div>
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">2</div><div style="font-size:30px; padding-top:6px;">Isi nama Anda dan pilih peran &ldquo;Siswa&rdquo; untuk merasakan sudut pandang peserta didik.</div></div>
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">3</div><div style="font-size:30px; padding-top:6px;">Klik Masuk dan baca pertanyaan diagnostik pertama dari fasilitator.</div></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-21" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-21" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Aktivitas 2" data-speaker-notes="Dorong peserta menjawab senatural mungkin, termasuk membuat kesalahan seperti siswa asli." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:52px;"><h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0;">Aktivitas 2: Berperan sebagai Peserta Didik</h2><div style="font-size:26px; color:#B4622A; font-weight:600;">15 menit</div></div>
+  <div style="display:flex; flex-direction:column; gap:28px; max-width:1400px;">
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">1</div><div style="font-size:30px; padding-top:6px;">Bayangkan Anda siswa yang belajar topik pecahan, termasuk yang masih bingung.</div></div>
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">2</div><div style="font-size:30px; padding-top:6px;">Coba jawab satu miskonsepsi umum, misalnya &ldquo;1/2 lebih besar dari 1/3, padahal 3 &gt; 2&rdquo;.</div></div>
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">3</div><div style="font-size:30px; padding-top:6px;">Amati bagaimana fasilitator merespons tanpa langsung memberi jawaban benar.</div></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-22" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-22" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Aktivitas 3" data-speaker-notes="Ajak pasangan berdiskusi dan bandingkan urutan fase yang mereka alami masing-masing." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:52px;"><h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0;">Aktivitas 3: Amati Fase &amp; Diskusikan</h2><div style="font-size:26px; color:#B4622A; font-weight:600;">15 menit</div></div>
+  <div style="display:flex; flex-direction:column; gap:28px; max-width:1400px;">
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">1</div><div style="font-size:30px; padding-top:6px;">Catat label FASE yang muncul di setiap balasan fasilitator.</div></div>
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">2</div><div style="font-size:30px; padding-top:6px;">Berpasangan, bandingkan: fase mana yang paling terasa berbeda dari cara Anda biasa mengajar?</div></div>
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">3</div><div style="font-size:30px; padding-top:6px;">Diskusikan: pertanyaan apa dari fasilitator yang paling mendorong Anda berpikir?</div></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-23" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-23" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Aktivitas 4" data-speaker-notes="Pastikan setiap peserta berhasil menyimpan PDF sebelum lanjut ke sesi refleksi." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:52px;"><h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0;">Aktivitas 4: Keluar &amp; Cetak Laporan</h2><div style="font-size:26px; color:#B4622A; font-weight:600;">10 menit</div></div>
+  <div style="display:flex; flex-direction:column; gap:28px; max-width:1400px;">
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">1</div><div style="font-size:30px; padding-top:6px;">Klik tombol Keluar di pojok kanan atas.</div></div>
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">2</div><div style="font-size:30px; padding-top:6px;">Tinjau laporan kemajuan yang tersusun otomatis.</div></div>
+    <div style="display:flex; gap:24px; align-items:flex-start;"><div style="background:#22304A; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; flex-shrink:0;">3</div><div style="font-size:30px; padding-top:6px;">Klik &ldquo;Cetak / Simpan sebagai PDF&rdquo; dan simpan file ke perangkat Anda.</div></div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-24" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-24" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Diskusi" data-speaker-notes="Beri waktu cukup untuk diskusi kelompok kecil, lalu minta beberapa kelompok berbagi." style="background:#F2EBDF; color:#22304A; display:flex; flex-direction:column; padding:100px 100px 80px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:60px; font-weight:600; margin:0 0 52px;">Diskusi Kelompok</h2>
+  <div style="display:flex; flex-direction:column; gap:32px; max-width:1400px;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:32px; font-size:30px; font-family:'Newsreader',serif; font-style:italic; color:#22304A;">Bagaimana model ini berbeda dari cara Anda mengajar selama ini?</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:32px; font-size:30px; font-family:'Newsreader',serif; font-style:italic; color:#22304A;">Materi apa di kelas Anda yang paling cocok diadaptasi dengan pendekatan ini?</div>
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; padding:32px; font-size:30px; font-family:'Newsreader',serif; font-style:italic; color:#22304A;">Tantangan apa yang mungkin muncul saat menerapkannya di kelas nyata?</div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-25" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-25" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Penutup" data-speaker-notes="Tutup dengan ajakan konkret agar guru langsung mencoba menerapkan minggu ini." style="background:#22304A; color:#FAF6F0; display:flex; flex-direction:column; justify-content:center; padding:100px; font-family:'IBM Plex Sans',sans-serif;">
+  <div style="font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:#D9A566; font-weight:600; margin-bottom:24px;">Penutup</div>
+  <h2 style="font-family:'Newsreader',serif; font-size:64px; font-weight:600; margin:0 0 48px;">Rencana Tindak Lanjut</h2>
+  <div style="display:flex; flex-direction:column; gap:22px; font-size:32px; max-width:1300px; color:#FAF6F0;">
+    <div>&bull; Pilih satu topik untuk dicoba bersama peserta didik minggu ini</div>
+    <div>&bull; Kumpulkan laporan kemajuan sebagai data awal pemahaman kelas</div>
+    <div>&bull; Diskusikan hasilnya pada sesi pendampingan lanjutan</div>
+  </div>
+  <div style="margin-top:64px; font-family:'Newsreader',serif; font-size:38px; color:#D9A566;">Terima kasih</div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-26" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-26" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+<section data-label="Daftar Pustaka" data-speaker-notes="Tunjukkan rujukan bagi guru yang ingin memperdalam landasan teoretis lebih lanjut." style="background:#FAF6F0; color:#22304A; display:flex; flex-direction:column; padding:72px 100px 90px; font-family:'IBM Plex Sans',sans-serif;">
+  <h2 style="font-family:'Newsreader',serif; font-size:44px; font-weight:600; margin:0 0 22px;">Daftar Pustaka</h2>
+  <div style="columns:2; column-gap:56px; font-size:24px; line-height:1.28; color:#3A362E;">
+    <p style="margin:0 0 12px;">Ausubel, D. P. (1968). <em>Educational Psychology: A Cognitive View</em>. Holt, Rinehart and Winston.</p>
+    <p style="margin:0 0 12px;">Csikszentmihalyi, M. (1990). <em>Flow: The Psychology of Optimal Experience</em>. Harper &amp; Row.</p>
+    <p style="margin:0 0 12px;">The Design-Based Research Collective. (2003). Design-based research: An emerging paradigm for educational inquiry. <em>Educational Researcher, 32</em>(1), 5&ndash;8.</p>
+    <p style="margin:0 0 12px;">Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive&ndash;developmental inquiry. <em>American Psychologist, 34</em>(10), 906&ndash;911.</p>
+    <p style="margin:0 0 12px;">Langer, E. J. (1997). <em>The Power of Mindful Learning</em>. Addison-Wesley.</p>
+    <p style="margin:0 0 12px;">Paul, R., &amp; Elder, L. (2007). <em>The Thinker&rsquo;s Guide to Socratic Questioning</em>. Foundation for Critical Thinking.</p>
+    <p style="margin:0 0 12px;">Perkins, D. N., &amp; Salomon, G. (1992). Transfer of learning. <em>International Encyclopedia of Education</em> (2nd ed.).</p>
+    <p style="margin:0 0 12px;">Piaget, J. (1952). <em>The Origins of Intelligence in Children</em>. International Universities Press.</p>
+    <p style="margin:0 0 12px;">Vygotsky, L. S. (1978). <em>Mind in Society: The Development of Higher Psychological Processes</em>. Harvard University Press.</p>
+    <p style="margin:0 0 12px;">Bruner, J. S. (1961). The act of discovery. <em>Harvard Educational Review, 31</em>(1), 21&ndash;32.</p>
+    <p style="margin:0 0 12px;">Dewey, J. (1938). <em>Experience and Education</em>. Macmillan.</p>
+    <p style="margin:0 0 12px;">Freire, P. (1970). <em>Pedagogy of the Oppressed</em>. Continuum.</p>
+    <p style="margin:0 0 12px;">Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <em>Review of Educational Research, 77</em>(1), 81&ndash;112.</p>
+    <p style="margin:0 0 12px;">Bransford, J. D., Brown, A. L., &amp; Cocking, R. R. (2000). <em>How People Learn: Brain, Mind, Experience, and School</em>. National Academy Press.</p>
+    <p style="margin:0 0 12px;">Skemp, R. R. (1976). Relational understanding and instrumental understanding. <em>Mathematics Teaching, 77</em>, 20&ndash;26.</p>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:72px; background:#B4622A; display:flex; align-items:center; justify-content:center; gap:20px; z-index:5;">
+    <div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-unm-bar-27" shape="rect" fit="contain" placeholder="Logo UNM" src="uploads/Logo%20UNM.png" hint-size="60px,60px"></x-import></div><div style="width:60px; height:60px; flex-shrink:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-kemendiktisaintek-bar-27" shape="rect" fit="contain" placeholder="Logo Kemendiktisaintek" src="uploads/download.jpg" hint-size="60px,60px"></x-import></div>
+    <div style="font-size:26px; font-weight:600; color:#FAF6F0; letter-spacing:.02em;">Universitas Negeri Makassar, Tetap Jaya dalam Tantangan, 2026</div>
+  </div>
+</section>
+
+</x-import>
+
+</x-dc>
+</body>
+</html>

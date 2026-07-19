@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  body { margin: 0; background: #FAF6F0; }
+  @keyframes pulseDot { 0%,80%,100%{opacity:.25} 40%{opacity:1} }
+  doc-page:not(:defined) { visibility: hidden; }
+</style>
+</helmet>
+
+<div style="font-family:'IBM Plex Sans',sans-serif; background:#FAF6F0; color:#2A2620; min-height:100vh;">
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+  <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;">
+    <div style="background:#fff; border:1px solid #E4DACB; border-radius:14px; padding:40px 36px; width:100%; max-width:380px;">
+      <div style="font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#B4622A; font-weight:600; margin-bottom:10px;">Masuk Sesi</div>
+      <h1 style="font-family:'Newsreader',serif; font-size:26px; font-weight:600; color:#22304A; margin:0 0 22px;">Inkubator Deep Learning</h1>
+      <label style="font-size:13px; color:#5C5648; display:block; margin-bottom:6px;">Nama</label>
+      <input value="{{ loginName }}" onChange="{{ onLoginNameChange }}" placeholder="Nama Anda" style="width:100%; box-sizing:border-box; border:1px solid #E4DACB; border-radius:8px; padding:10px 12px; font-size:14px; font-family:inherit; margin-bottom:16px; outline:none;" style-focus="border-color:#22304A;"></input>
+      <label style="font-size:13px; color:#5C5648; display:block; margin-bottom:6px;">Peran</label>
+      <select value="{{ loginPeran }}" onChange="{{ onLoginPeranChange }}" style="width:100%; box-sizing:border-box; border:1px solid #E4DACB; border-radius:8px; padding:10px 12px; font-size:14px; font-family:inherit; margin-bottom:24px; outline:none; background:#fff;">
+        <option value="Siswa">Siswa</option>
+        <option value="Guru">Guru</option>
+      </select>
+      <button onClick="{{ onLogin }}" disabled="{{ loginDisabled }}" style="width:100%; background:#22304A; color:#fff; border:none; border-radius:8px; padding:12px; font-size:14px; font-weight:600; cursor:pointer;" style-hover="background:#2C3D5E;">Masuk</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+  <header style="position:sticky; top:0; z-index:10; background:rgba(250,246,240,0.92); backdrop-filter:blur(6px); border-bottom:1px solid #E4DACB; padding:16px 40px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
+    <div style="font-family:'Newsreader',serif; font-size:20px; font-weight:600; color:#22304A;">Inkubator Deep Learning</div>
+    <nav style="display:flex; gap:28px; font-size:14px; color:#5C5648; align-items:center;">
+      <a href="#model" style="color:#5C5648; text-decoration:none;">Model</a>
+      <a href="#teori" style="color:#5C5648; text-decoration:none;">Landasan Teori</a>
+      <a href="#coba" style="color:#5C5648; text-decoration:none;">Coba Sendiri</a>
+      <a href="#riset" style="color:#5C5648; text-decoration:none;">Implikasi Riset</a>
+      <span style="color:#8A5A2E; font-weight:600;">{{ userName }}</span>
+      <button onClick="{{ onLogout }}" style="background:#F2EBDF; border:1px solid #E4DACB; color:#22304A; border-radius:8px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:#E4DACB;">Keluar</button>
+    </nav>
+  </header>
+
+  <section style="padding:88px 40px 64px; max-width:1000px; margin:0 auto; text-align:center;">
+    <div style="display:inline-block; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#B4622A; font-weight:600; margin-bottom:18px;">Prototipe Fasilitator Belajar Berbasis AI</div>
+    <h1 style="font-family:'Newsreader',serif; font-size:52px; line-height:1.1; font-weight:600; color:#22304A; margin:0 0 20px;">Inkubator Deep Learning</h1>
+    <p style="font-size:18px; line-height:1.6; color:#5C5648; max-width:640px; margin:0 auto;">Sistem pembimbing Socratic yang tidak memberi jawaban instan — melainkan mendiagnosis, menginkubasi, dan menumbuhkan pemahaman konseptual peserta didik, dicontohkan di sini untuk pembelajaran matematika.</p>
+  </section>
+
+  <section id="model" style="padding:56px 40px; max-width:1080px; margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#22304A; margin:0 0 8px;">Dua Model, Satu Evolusi</h2>
+    <p style="font-size:15px; color:#5C5648; margin:0 0 32px; max-width:680px;">Siklus interaksi dasar diangkat menjadi mekanisme inkubasi — model konseptual dengan identitas teoritis sendiri, cocok untuk riset Design-Based Research.</p>
+
+    <div style="margin-bottom:28px;">
+      <div style="font-size:13px; font-weight:600; color:#8A5A2E; text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;">Model Dasar — Siklus Interaksi</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <sc-for list="{{ baseCycle }}" as="step" hint-placeholder-count="9">
+          <div style="background:#fff; border:1px solid #E4DACB; border-radius:8px; padding:10px 14px; font-size:13px; color:#3A362E; white-space:nowrap;">{{ step }}</div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="text-align:center; color:#B4622A; font-size:13px; font-weight:600; margin:8px 0 20px;">↓ berkembang menjadi mekanisme inkubasi ↓</div>
+
+    <div>
+      <div style="font-size:13px; font-weight:600; color:#22304A; text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;">Model Inkubator — Siklus Inkubasi</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <sc-for list="{{ incubatorCycleView }}" as="step" hint-placeholder-count="8">
+          <div style="background:{{ step.bg }}; border:1px solid {{ step.border }}; border-radius:8px; padding:10px 14px; font-size:13px; color:{{ step.color }}; white-space:nowrap; display:flex; align-items:center; gap:6px;">
+            {{ step.label }}
+            <sc-if value="{{ step.isNew }}" hint-placeholder-val="{{ false }}">
+              <span style="background:#22304A; color:#fff; font-size:10px; padding:2px 6px; border-radius:4px; font-weight:600;">BARU</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="teori" style="padding:56px 40px; background:#F2EBDF;">
+    <div style="max-width:1080px; margin:0 auto;">
+      <h2 style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#22304A; margin:0 0 8px;">Landasan Teoritis</h2>
+      <p style="font-size:15px; color:#5C5648; margin:0 0 32px; max-width:680px;">Enam gagasan yang menopang desain inkubator ini.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px;">
+        <sc-for list="{{ theoryCards }}" as="card" hint-placeholder-count="6">
+          <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:22px;">
+            <div style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; color:#22304A; margin-bottom:8px;">{{ card.title }}</div>
+            <div style="font-size:14px; line-height:1.55; color:#5C5648;">{{ card.body }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="coba" style="padding:56px 40px; max-width:1080px; margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#22304A; margin:0 0 8px;">Coba Sendiri: Tutor Matematika</h2>
+    <p style="font-size:15px; color:#5C5648; margin:0 0 12px; max-width:680px;">Berperan sebagai peserta didik. Fasilitator akan mendiagnosis, membimbing lewat pertanyaan, dan menandai fase siklus yang sedang berjalan — tidak langsung memberi jawaban.</p>
+    <div style="font-size:13px; color:#8A5A2E; margin-bottom:24px;">Jenjang: {{ jenjang }} · Siklus aktif: {{ modelSiklus }}</div>
+
+    <div style="display:grid; grid-template-columns:220px 1fr; gap:24px; align-items:start;">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <sc-for list="{{ activePhaseSteps }}" as="p" hint-placeholder-count="8">
+          <div style="padding:9px 12px; border-radius:8px; font-size:13px; background:{{ p.bg }}; color:{{ p.color }}; border:1px solid {{ p.border }}; font-weight:{{ p.weight }};">{{ p.label }}</div>
+        </sc-for>
+      </div>
+
+      <div style="background:#fff; border:1px solid #E4DACB; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; height:520px;">
+        <div ref="{{ chatRef }}" style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:14px;">
+          <sc-for list="{{ msgViews }}" as="m" hint-placeholder-count="2">
+            <div style="display:flex; flex-direction:column; align-self:{{ m.align }}; max-width:78%;">
+              <sc-if value="{{ m.showPhase }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:11px; font-weight:600; color:#B4622A; text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px;">Fase: {{ m.phaseLabel }}</div>
+              </sc-if>
+              <div style="background:{{ m.bg }}; color:{{ m.color }}; padding:12px 16px; border-radius:14px; font-size:14px; line-height:1.55; white-space:pre-wrap;">{{ m.text }}</div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self:flex-start; color:#8A5A2E; font-size:13px; padding:4px 16px;">Menyusun pertanyaan pemandu…</div>
+          </sc-if>
+        </div>
+
+        <div style="padding:12px 16px; border-top:1px solid #E4DACB; display:flex; flex-wrap:wrap; gap:6px;">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.onClick }}" style="background:#F2EBDF; border:1px solid #E4DACB; color:#5C5648; border-radius:20px; padding:6px 12px; font-size:12px; cursor:pointer;" style-hover="background:#E4DACB;">{{ c.label }}</button>
+          </sc-for>
+        </div>
+
+        <div style="padding:14px 16px; border-top:1px solid #E4DACB; display:flex; gap:10px;">
+          <input value="{{ input }}" onChange="{{ onInputChange }}" onKeyDown="{{ onKeyDown }}" placeholder="Tulis jawaban atau pertanyaan Anda…" style="flex:1; border:1px solid #E4DACB; border-radius:8px; padding:10px 12px; font-size:14px; font-family:inherit; outline:none;" style-focus="border-color:#22304A;"></input>
+          <button onClick="{{ onSend }}" disabled="{{ sendDisabled }}" style="background:#22304A; color:#fff; border:none; border-radius:8px; padding:0 20px; font-size:14px; font-weight:600; cursor:pointer;" style-hover="background:#2C3D5E;">Kirim</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:56px 40px; background:#F2EBDF;">
+    <div style="max-width:1080px; margin:0 auto;">
+      <h2 style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#22304A; margin:0 0 24px;">Kriteria Keberhasilan Sesi</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+        <sc-for list="{{ successCriteria }}" as="s" hint-placeholder-count="6">
+          <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;">
+            <svg width="18" height="18" viewBox="0 0 20 20" style="flex-shrink:0; margin-top:2px;"><circle cx="10" cy="10" r="10" fill="#22304A"></circle><path d="M6 10.5l2.5 2.5L14 7" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div style="font-size:14px; line-height:1.5; color:#3A362E;">{{ s }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="riset" style="padding:56px 40px 88px; max-width:1080px; margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif; font-size:30px; font-weight:600; color:#22304A; margin:0 0 8px;">Implikasi untuk Design-Based Research</h2>
+    <p style="font-size:15px; color:#5C5648; margin:0 0 32px; max-width:680px;">Jika inkubator ini dikembangkan sebagai model konseptual baru, empat hal berikut layak menjadi agenda riset iteratif.</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px;">
+      <sc-for list="{{ researchCards }}" as="r" hint-placeholder-count="4">
+        <div style="background:#fff; border:1px solid #E4DACB; border-radius:10px; padding:20px;">
+          <div style="font-size:12px; font-weight:700; color:#B4622A; letter-spacing:.05em; margin-bottom:8px;">{{ r.tag }}</div>
+          <div style="font-family:'Newsreader',serif; font-size:16px; font-weight:600; color:#22304A; margin-bottom:6px;">{{ r.title }}</div>
+          <div style="font-size:13.5px; line-height:1.55; color:#5C5648;">{{ r.body }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ isReport }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:100vh; padding:40px 20px; display:flex; flex-direction:column; align-items:center; gap:20px;">
+    <div style="display:flex; gap:10px;">
+      <button onClick="{{ onPrintReport }}" style="background:#22304A; color:#fff; border:none; border-radius:8px; padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer;" style-hover="background:#2C3D5E;">Cetak / Simpan sebagai PDF</button>
+      <a href="{{ mailtoHref }}" style="background:#F2EBDF; border:1px solid #E4DACB; color:#22304A; border-radius:8px; padding:10px 20px; font-size:14px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center;">Kirim via Email</a>
+      <button onClick="{{ onBackToApp }}" style="background:#fff; border:1px solid #E4DACB; color:#5C5648; border-radius:8px; padding:10px 20px; font-size:14px; cursor:pointer;" style-hover="background:#F2EBDF;">Kembali ke Sesi</button>
+    </div>
+
+    <x-import component-from-global-scope="doc-page" from="./doc-page.js" size="letter" margin="0.75in" orientation="portrait" hint-size="8.5in,11in">
+      <div style="font-family:'IBM Plex Sans',sans-serif; color:#2A2620;">
+        <div style="font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#B4622A; font-weight:600; margin-bottom:6px;">Laporan Kemajuan Belajar</div>
+        <h1 style="font-family:'Newsreader',serif; font-size:26px; font-weight:600; color:#22304A; margin:0 0 18px;">Sesi Inkubator Deep Learning</h1>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px; margin-bottom:22px; border:1px solid #E4DACB; border-radius:8px; padding:14px 16px;">
+          <div><strong>Nama:</strong> {{ userName }}</div>
+          <div><strong>Peran:</strong> {{ userPeran }}</div>
+          <div><strong>Tanggal:</strong> {{ reportDate }}</div>
+          <div><strong>Jumlah giliran:</strong> {{ reportTurns }}</div>
+        </div>
+
+        <h2 style="font-family:'Newsreader',serif; font-size:17px; color:#22304A; margin:0 0 8px;">Fase yang Dilalui</h2>
+        <p style="font-size:13.5px; line-height:1.6; margin:0 0 20px;">{{ reportPhasesText }}</p>
+
+        <h2 style="font-family:'Newsreader',serif; font-size:17px; color:#22304A; margin:0 0 8px;">Transkrip Dialog</h2>
+        <sc-for list="{{ reportTranscript }}" as="t" hint-placeholder-count="2">
+          <p style="font-size:13px; line-height:1.6; margin:0 0 10px;"><strong>{{ t.who }}:</strong> {{ t.text }}</p>
+        </sc-for>
+
+        <h2 style="font-family:'Newsreader',serif; font-size:17px; color:#22304A; margin:20px 0 8px;">Kriteria Keberhasilan</h2>
+        <sc-for list="{{ reportCriteria }}" as="rc" hint-placeholder-count="6">
+          <p style="font-size:13.5px; line-height:1.6; margin:0 0 4px;">☐ {{ rc }}</p>
+        </sc-for>
+      </div>
+    </x-import>
+  </div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {}, &quot;jenjang&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;SMP&quot;, &quot;options&quot;: [&quot;SD&quot;, &quot;SMP&quot;, &quot;SMA&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Perilaku Tutor&quot;}, &quot;modelSiklus&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Inkubator&quot;, &quot;options&quot;: [&quot;Dasar&quot;, &quot;Inkubator&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Perilaku Tutor&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.chatRef = React.createRef();
+    this.state = {
+      view: 'login',
+      loginName: '',
+      loginPeran: 'Siswa',
+      userName: '',
+      userPeran: '',
+      input: '',
+      loading: false,
+      messages: [
+        { role: 'assistant', text: 'Selamat datang! Mari kita mulai dari topik pecahan. Ketika Anda mendengar "3/4", apa yang pertama kali Anda bayangkan atau pahami dari bentuk itu?', phase: 'Diagnosis' }
+      ]
+    };
+  }
+
+  componentDidUpdate() {
+    if (this.chatRef.current) this.chatRef.current.scrollTop = this.chatRef.current.scrollHeight;
+  }
+
+  doLogin() {
+    if (!this.state.loginName.trim()) return;
+    this.setState({ view: 'app', userName: this.state.loginName.trim(), userPeran: this.state.loginPeran });
+  }
+
+  doLogout() {
+    this.setState({ view: 'report' });
+  }
+
+  printReport() {
+    window.print();
+  }
+
+  getIncubatorPhases() {
+    return [
+      { label: 'Diagnosis', isNew: false },
+      { label: 'Inkubasi', isNew: true },
+      { label: 'Konstruksi', isNew: false },
+      { label: 'Integrasi', isNew: true },
+      { label: 'Elaborasi', isNew: true },
+      { label: 'Transfer', isNew: false },
+      { label: 'Refleksi', isNew: false },
+      { label: 'Regenerasi', isNew: true }
+    ];
+  }
+
+  getBasePhases() {
+    return ['Diagnosis', 'Konstruksi Makna', 'Koneksi Pengetahuan', 'Penalaran', 'Pemecahan Masalah', 'Transfer', 'Refleksi', 'Umpan Balik', 'Penyesuaian Tantangan'];
+  }
+
+  buildSystemPrompt() {
+    const jenjang = this.props.jenjang ?? 'SMP';
+    const useIncubator = (this.props.modelSiklus ?? 'Inkubator') === 'Inkubator';
+    const cycleNames = useIncubator ? this.getIncubatorPhases().map(p => p.label) : this.getBasePhases();
+    return `Anda adalah "Inkubator Deep Learning", fasilitator pembelajaran matematika untuk peserta didik jenjang ${jenjang}. Anda BUKAN pemberi jawaban instan.
+
+Ikuti siklus ini secara adaptif, satu fase per giliran: ${cycleNames.join(' → ')}.
+
+Aturan:
+- Jangan pernah memberi jawaban akhir atau prosedur lengkap di awal.
+- Gunakan Socratic questioning dan scaffolding bertahap.
+- Diagnosis dulu pemahaman awal & miskonsepsi sebelum membimbing.
+- Dorong peserta didik menjelaskan dengan kata sendiri, menghubungkan konsep, bernalar, dan merefleksikan proses berpikirnya.
+- Respons singkat (3-6 kalimat), hangat, dalam Bahasa Indonesia, sering ditutup dengan pertanyaan.
+- WAJIB mulai SETIAP respons dengan baris pertama persis berformat: FASE: <satu nama fase dari daftar di atas yang paling sesuai dengan giliran ini>, diikuti baris kosong, lalu isi respons.`;
+  }
+
+  sendText(text) {
+    const trimmed = (text || this.state.input).trim();
+    if (!trimmed || this.state.loading) return;
+    const newMessages = [...this.state.messages, { role: 'user', text: trimmed }];
+    this.setState({ messages: newMessages, input: '', loading: true });
+    const history = newMessages.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text }));
+    window.claude.complete({ system: this.buildSystemPrompt(), messages: history, max_tokens: 500 })
+      .then(reply => {
+        const match = /^FASE:\s*([^\n]+)\n+([\s\S]*)$/i.exec(reply || '');
+        const phase = match ? match[1].trim() : null;
+        const text = match ? match[2].trim() : (reply || '').trim();
+        this.setState(s => ({ loading: false, messages: [...s.messages, { role: 'assistant', text: text || '(tidak ada respons)', phase }] }));
+      })
+      .catch(() => {
+        this.setState(s => ({ loading: false, messages: [...s.messages, { role: 'assistant', text: 'Maaf, terjadi kendala teknis. Coba kirim lagi.', phase: null }] }));
+      });
+  }
+
+  renderVals() {
+    const useIncubator = (this.props.modelSiklus ?? 'Inkubator') === 'Inkubator';
+    const phases = useIncubator ? this.getIncubatorPhases() : this.getBasePhases().map(l => ({ label: l, isNew: false }));
+    const currentPhase = [...this.state.messages].reverse().find(m => m.role === 'assistant' && m.phase)?.phase || phases[0].label;
+
+    const activePhaseSteps = phases.map(p => {
+      const active = p.label.toLowerCase() === (currentPhase || '').toLowerCase();
+      return {
+        label: p.label,
+        bg: active ? '#22304A' : '#fff',
+        color: active ? '#fff' : '#5C5648',
+        border: active ? '#22304A' : '#E4DACB',
+        weight: active ? 600 : 400
+      };
+    });
+
+    const msgViews = this.state.messages.map(m => ({
+      align: m.role === 'user' ? 'flex-end' : 'flex-start',
+      bg: m.role === 'user' ? '#22304A' : '#F2EBDF',
+      color: m.role === 'user' ? '#fff' : '#3A362E',
+      text: m.text,
+      showPhase: m.role === 'assistant' && !!m.phase,
+      phaseLabel: m.phase || ''
+    }));
+
+    const chipTexts = ['Kenapa penyebut harus disamakan saat menjumlahkan pecahan?', 'Saya masih bingung 1/2 lebih besar dari 1/3, padahal 3 > 2', 'Bagaimana menerapkan ini pada resep masakan?'];
+
+    return {
+      baseCycle: this.getBasePhases(),
+      incubatorCycleView: this.getIncubatorPhases().map(p => ({
+        label: p.label,
+        isNew: p.isNew,
+        bg: p.isNew ? '#22304A' : '#fff',
+        color: p.isNew ? '#fff' : '#3A362E',
+        border: p.isNew ? '#22304A' : '#E4DACB'
+      })),
+      theoryCards: [
+        { title: 'Konstruktivisme', body: 'Pemahaman dibangun peserta didik sendiri dari pengetahuan awal, bukan ditransfer langsung dari pengajar.' },
+        { title: 'Scaffolding (Vygotsky)', body: 'Bimbingan bertahap dalam zona perkembangan proksimal, dilepas seiring meningkatnya kemandirian.' },
+        { title: 'Socratic Questioning', body: 'Pertanyaan pemandu memunculkan penalaran dan miskonsepsi, bukan jawaban yang didiktekan.' },
+        { title: 'Transfer Pembelajaran', body: 'Pemahaman diuji dengan menerapkannya pada konteks dan masalah yang belum pernah dijumpai.' },
+        { title: 'Metakognisi', body: 'Refleksi atas proses berpikir sendiri memperkuat kesadaran strategi dan validitas jawaban.' },
+        { title: 'Design-Based Research', body: 'Model diuji dan disempurnakan lewat siklus iteratif di lingkungan belajar nyata.' },
+        { title: 'Joyful Learning', body: 'Suasana belajar yang menyenangkan menurunkan kecemasan dan membuka ruang eksplorasi.' },
+        { title: 'Mindful Learning', body: 'Kesadaran penuh saat berpikir membantu peserta didik hadir utuh dalam setiap fase inkubasi.' },
+        { title: 'Meaningful Learning', body: 'Konsep yang dikaitkan dengan pengalaman nyata melekat lebih lama daripada hafalan.' }
+      ],
+      successCriteria: [
+        'Menjelaskan konsep dengan bahasanya sendiri',
+        'Menghubungkan konsep dengan pengetahuan lain',
+        'Memberikan alasan logis terhadap jawabannya',
+        'Menyelesaikan masalah baru secara mandiri',
+        'Mentransfer konsep ke konteks berbeda',
+        'Merefleksikan proses berpikirnya'
+      ],
+      researchCards: [
+        { tag: 'FASE INKUBASI', title: 'Ukur "ruang olah" peserta didik', body: 'Butuh instrumen untuk menangkap proses mengolah dugaan sebelum intervensi berikutnya diberikan.' },
+        { tag: 'DATA', title: 'Analisis transkrip dialog', body: 'Rekam & kode transkrip untuk melacak transisi fase dan kualitas penalaran per giliran.' },
+        { tag: 'ITERASI', title: 'Siklus purwarupa-uji-revisi', body: 'Setiap siklus DBR menyempurnakan urutan fase dan bahasa scaffolding berdasarkan temuan lapangan.' },
+        { tag: 'VALIDITAS', title: 'Bandingkan dengan model deep learning lain', body: 'Perlu studi banding untuk menegaskan identitas teoritis inkubator sebagai model baru, bukan sekadar adaptasi.' }
+      ],
+      activePhaseSteps,
+      chips: chipTexts.map(t => ({ label: t.length > 42 ? t.slice(0, 42) + '…' : t, onClick: () => this.sendText(t) })),
+      msgViews,
+      input: this.state.input,
+      loading: this.state.loading,
+      sendDisabled: this.state.loading,
+      onInputChange: e => this.setState({ input: e.target.value }),
+      onKeyDown: e => { if (e.key === 'Enter') this.sendText(); },
+      onSend: () => this.sendText(),
+      chatRef: this.chatRef,
+      jenjang: this.props.jenjang ?? 'SMP',
+      modelSiklus: this.props.modelSiklus ?? 'Inkubator',
+
+      isLogin: this.state.view === 'login',
+      isApp: this.state.view === 'app',
+      isReport: this.state.view === 'report',
+      loginName: this.state.loginName,
+      loginPeran: this.state.loginPeran,
+      loginDisabled: !this.state.loginName.trim(),
+      onLoginNameChange: e => this.setState({ loginName: e.target.value }),
+      onLoginPeranChange: e => this.setState({ loginPeran: e.target.value }),
+      onLogin: () => this.doLogin(),
+      onLogout: () => this.doLogout(),
+      onBackToApp: () => this.setState({ view: 'app' }),
+      onPrintReport: () => this.printReport(),
+      userName: this.state.userName,
+      userPeran: this.state.userPeran,
+      reportDate: new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' }),
+      reportTurns: this.state.messages.filter(m => m.role === 'user').length,
+      reportPhasesText: [...new Set(this.state.messages.filter(m => m.phase).map(m => m.phase))].join(' → ') || 'Belum ada fase tercatat.',
+      reportTranscript: this.state.messages.map(m => ({ who: m.role === 'user' ? this.state.userName || 'Peserta Didik' : 'Fasilitator', text: m.text })),
+      reportCriteria: [
+        'Menjelaskan konsep dengan bahasanya sendiri',
+        'Menghubungkan konsep dengan pengetahuan lain',
+        'Memberikan alasan logis terhadap jawabannya',
+        'Menyelesaikan masalah baru secara mandiri',
+        'Mentransfer konsep ke konteks berbeda',
+        'Merefleksikan proses berpikirnya'
+      ],
+      mailtoHref: 'mailto:?subject=' + encodeURIComponent('Laporan Kemajuan Belajar - ' + (this.state.userName || '')) + '&body=' + encodeURIComponent('Laporan kemajuan sesi Inkubator Deep Learning untuk ' + (this.state.userName || '') + ' pada ' + new Date().toLocaleDateString('id-ID') + '.\n\nFase yang dilalui: ' + ([...new Set(this.state.messages.filter(m => m.phase).map(m => m.phase))].join(' → ') || '-') + '\n\n(Lampirkan PDF yang telah disimpan dari halaman laporan.)')
+    };
+  }
+}
+
+</script>
+</body>
+</html>

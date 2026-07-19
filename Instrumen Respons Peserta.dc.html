@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  body { margin: 0; }
+  doc-page:not(:defined) { visibility: hidden; }
+  table.likert { border-collapse: collapse; width: 100%; }
+  table.likert th, table.likert td { border: 1px solid #E4DACB; padding: 8px 10px; font-size: 12.5px; }
+  table.likert th { background: #F2EBDF; color: #22304A; font-weight: 600; text-align: center; }
+  table.likert td.stmt { text-align: left; color: #3A362E; }
+  table.likert td.opt { text-align: center; width: 40px; }
+</style>
+</helmet>
+
+<x-import component-from-global-scope="doc-page" from="./doc-page.js" size="letter" margin="0.7in" orientation="portrait" hint-size="8.5in,11in">
+<div style="font-family:'IBM Plex Sans',sans-serif; color:#2A2620;">
+
+  <div style="font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#B4622A; font-weight:600; margin-bottom:6px;">Instrumen Respons Peserta</div>
+  <h1 style="font-family:'Newsreader',serif; font-size:26px; font-weight:600; color:#22304A; margin:0 0 6px;">Inkubator Deep Learning</h1>
+  <div style="font-size:13px; color:#5C5648; margin-bottom:20px;">Diisi peserta didik setelah menggunakan aplikasi Inkubator Deep Learning, untuk merefleksikan pengalaman belajar dan memberi masukan bagi fasilitator.</div>
+
+  <h2 style="font-family:'Newsreader',serif; font-size:16px; color:#22304A; margin:0 0 10px; border-bottom:1px solid #E4DACB; padding-bottom:4px;">A. Identitas Responden</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; font-size:13px; margin-bottom:22px;">
+    <div>Nama: ______________________________</div>
+    <div>Kelas / Sekolah: ______________________</div>
+    <div>Topik yang dipelajari: _________________</div>
+    <div>Tanggal: ____________________________</div>
+  </div>
+
+  <h2 style="font-family:'Newsreader',serif; font-size:16px; color:#22304A; margin:0 0 6px; border-bottom:1px solid #E4DACB; padding-bottom:4px;">B. Skala Respons</h2>
+  <div style="font-size:12px; color:#5C5648; margin-bottom:10px;">Beri tanda centang (&#10003;) pada kolom yang sesuai. 1 = Sangat Tidak Setuju &middot; 2 = Tidak Setuju &middot; 3 = Netral &middot; 4 = Setuju &middot; 5 = Sangat Setuju</div>
+
+  <table class="likert" style="margin-bottom:20px;">
+    <thead>
+      <tr><th style="text-align:left; width:56%;">Pernyataan</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="stmt">1. Pertanyaan yang diberikan membantu saya berpikir, bukan hanya mencari jawaban.</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+      <tr><td class="stmt">2. Saya diberi cukup ruang untuk memikirkan jawaban sebelum dibimbing lebih lanjut.</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+      <tr><td class="stmt">3. Saya bisa menjelaskan konsep ini dengan kata-kata saya sendiri.</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+      <tr><td class="stmt">4. Saya dapat menghubungkan konsep ini dengan hal lain yang sudah saya ketahui.</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+      <tr><td class="stmt">5. Saya mampu menerapkan konsep ini pada situasi yang berbeda.</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+      <tr><td class="stmt">6. Proses belajar ini terasa menyenangkan (joyful).</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+      <tr><td class="stmt">7. Saya merasa fokus dan hadir penuh selama sesi berlangsung (mindful).</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+      <tr><td class="stmt">8. Apa yang saya pelajari terasa bermakna dan relevan (meaningful).</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+      <tr><td class="stmt">9. Tingkat kesulitan pertanyaan sesuai dengan kemampuan saya.</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+      <tr><td class="stmt">10. Saya lebih memahami proses berpikir saya sendiri setelah sesi ini.</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td><td class="opt">&#9633;</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="font-family:'Newsreader',serif; font-size:16px; color:#22304A; margin:0 0 10px; border-bottom:1px solid #E4DACB; padding-bottom:4px;">C. Refleksi Terbuka</h2>
+  <div style="font-size:13px; line-height:1.6; margin-bottom:16px;">
+    <p style="margin:0 0 4px;"><strong>1. Apa ide utama yang Anda pelajari hari ini?</strong></p>
+    <div style="border-bottom:1px solid #E4DACB; height:20px; margin-bottom:10px;"></div>
+    <p style="margin:0 0 4px;"><strong>2. Bagian mana yang paling menantang bagi Anda?</strong></p>
+    <div style="border-bottom:1px solid #E4DACB; height:20px; margin-bottom:10px;"></div>
+    <p style="margin:0 0 4px;"><strong>3. Strategi apa yang paling membantu Anda memahami konsep ini?</strong></p>
+    <div style="border-bottom:1px solid #E4DACB; height:20px; margin-bottom:10px;"></div>
+    <p style="margin:0 0 4px;"><strong>4. Bagaimana Anda tahu bahwa jawaban Anda benar?</strong></p>
+    <div style="border-bottom:1px solid #E4DACB; height:20px; margin-bottom:10px;"></div>
+    <p style="margin:0 0 4px;"><strong>5. Dalam situasi apa Anda bisa menggunakan konsep ini lagi?</strong></p>
+    <div style="border-bottom:1px solid #E4DACB; height:20px; margin-bottom:10px;"></div>
+  </div>
+
+  <h2 style="font-family:'Newsreader',serif; font-size:16px; color:#22304A; margin:0 0 8px; border-bottom:1px solid #E4DACB; padding-bottom:4px;">D. Catatan &amp; Saran Tambahan</h2>
+  <div style="border-bottom:1px solid #E4DACB; height:20px; margin-bottom:8px;"></div>
+  <div style="border-bottom:1px solid #E4DACB; height:20px; margin-bottom:24px;"></div>
+
+  <div style="font-size:11px; color:#8A5A2E; border-top:1px solid #E4DACB; padding-top:10px;">Terima kasih atas partisipasi Anda. Lembar ini digunakan untuk menyempurnakan fasilitasi Inkubator Deep Learning.</div>
+</div>
+</x-import>
+
+</x-dc>
+</body>
+</html>
